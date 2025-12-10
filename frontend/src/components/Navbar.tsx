@@ -30,11 +30,11 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, isAuthenticated, 
           <Link to="/" className="text-sm font-medium hover:text-primary transition-colors">
             홈
           </Link>
-          <Link to="/music" className="text-sm font-medium hover:text-primary transition-colors">
-            음악
+          <Link to="/images" className="text-sm font-medium hover:text-primary transition-colors">
+            이미지
           </Link>
           <Link to="/music" className="text-sm font-medium hover:text-primary transition-colors">
-            이미지
+            음악
           </Link>
           <Link to="/video" className="text-sm font-medium hover:text-primary transition-colors">
             비디오

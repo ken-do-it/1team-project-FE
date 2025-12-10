@@ -20,4 +20,15 @@ module.exports = function (app) {
       pathRewrite: { "^/video-api": "/api" },
     }),
   );
+
+  app.use(
+    "/img-api",
+    createProxyMiddleware({
+      target: "http://13.125.57.129:8000",
+      changeOrigin: true,
+      secure: false,
+      // /img-api/ -> /api/v1/ 로 전달
+      pathRewrite: { "^/img-api": "/api/v1" },
+    }),
+  );
 };

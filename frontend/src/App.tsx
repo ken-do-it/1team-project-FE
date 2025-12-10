@@ -6,11 +6,12 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import SocialCallback from './pages/SocialCallback';
 import Navbar from './components/Navbar';
-import Footer from './components/Footer';
 import MusicHomePage from './music_front/pages/HomePage';
 import { PlayerProvider } from './music_front/context/PlayerContext';
 import VideoGrid from './video_front/components/VideoGrid';
 import { ThemeProvider } from './video_front/contexts/ThemeContext';
+import ImageListPage from './img_front/pages/ImageListPage';
+import Footer from './components/Footer';
 
 // Protected Route Component
 const ProtectedRoute: React.FC<{ children: React.ReactElement }> = ({ children }) => {
@@ -87,6 +88,28 @@ function App() {
     );
   };
 
+  const ImageLayout = () => {
+    const [theme, setTheme] = useState<"light" | "dark">("light");
+    const { isAuthenticated, user, logout } = useAuth();
+    const handleToggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+
+    return (
+      <>
+        <Navbar
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+          isAuthenticated={!!isAuthenticated}
+          userNickname={user?.nickname}
+          onLogout={logout}
+        />
+        <main className="px-4 sm:px-8 md:px-12 lg:px-16 py-8">
+          <ImageListPage />
+        </main>
+        <Footer />
+      </>
+    );
+  };
+
   return (
     <Router>
       <AuthProvider>
@@ -97,6 +120,7 @@ function App() {
             path="/music"
             element={<MusicLayout />}
           />
+          <Route path="/images" element={<ImageLayout />} />
           <Route path="/video" element={<VideoLayout />} />
           <Route
             path="/login"

@@ -88,7 +88,7 @@ const HomePage = () => {
   );
 
   return (
-    <div className="@container flex flex-col gap-10">
+    <div className="@container flex flex-col gap-10 max-w-6xl mx-auto px-4">
       <section className="flex flex-col gap-4 text-center items-center px-4">
         <div className="flex flex-col gap-3 max-w-3xl">
           <h2 className="text-4xl font-black leading-tight tracking-[-0.033em] @[480px]:text-5xl @[864px]:text-6xl">

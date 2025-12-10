@@ -10,13 +10,18 @@ lerna-debug.log*
 node_modules/
 dist/
 dist-ssr/
+build/
 .next/
+.nuxt/
 .turbo/
+.vite
+.parcel-cache
 .cache/
 coverage/
 .eslintcache
 .vercel/
 *.local
+.claude
 
 # Env / secrets
 .env
@@ -34,8 +39,12 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+.AppleDouble
+.LSOverride
+.cursorignore
+.cursorindexingignore
 
-# Python (from original root ignore)
+# Python
 __pycache__/
 *.py[codz]
 *$py.class
@@ -66,17 +75,11 @@ htmlcov/
 .nox/
 .coverage
 .coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-.py.cover
 .hypothesis/
 .pytest_cache/
 cover/
 *.mo
 *.pot
-*.log
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
@@ -106,43 +109,23 @@ venv.bak/
 # Ruff
 .ruff_cache/
 
-# Cursor
-.cursorignore
-.cursorindexingignore
+# Testing
+coverage
+*.coverage
 
-# Misc (from root)
+# Design reference files
+**/stitch_artlion_main_page*
+
+# Project-specific artifacts
 embedded_cover_setup.md
 front-skill.md
 headers.txt
 response.txt
-artlion_reference_page_code/
 git rebase&reset gitignore.md
-# Marimo
+artlion_reference_page_code/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
-
-# Node.js
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-# Build output
-dist/
-dist-ssr/
-*.local
-
-# Editor directories and files
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# HTML files (since we're using React)
-1.html
-2.html
+fe-ai-image-community/
+team_2_music_front/
+team_2_video_front/
