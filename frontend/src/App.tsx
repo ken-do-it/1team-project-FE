@@ -1,10 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import SocialCallback from './pages/SocialCallback';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import MusicHomePage from './music_front/pages/HomePage';
+import { PlayerProvider } from './music_front/context/PlayerContext';
 
 // Protected Route Component
 const ProtectedRoute: React.FC<{ children: React.ReactElement }> = ({ children }) => {
@@ -37,12 +41,38 @@ const PublicRoute: React.FC<{ children: React.ReactElement }> = ({ children }) =
 };
 
 function App() {
+  const MusicLayout = () => {
+    const [theme, setTheme] = useState<"light" | "dark">("light");
+    const { isAuthenticated, user, logout } = useAuth();
+    const handleToggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+
+    return (
+      <>
+        <Navbar
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+          isAuthenticated={!!isAuthenticated}
+          userNickname={user?.nickname}
+          onLogout={logout}
+        />
+        <PlayerProvider>
+          <MusicHomePage />
+        </PlayerProvider>
+        <Footer />
+      </>
+    );
+  };
+
   return (
     <Router>
       <AuthProvider>
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Dashboard />} />
+          <Route
+            path="/music"
+            element={<MusicLayout />}
+          />
           <Route
             path="/login"
             element={
