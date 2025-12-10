@@ -205,3 +205,8 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+
+# 참고용 
+reference_music_front_only/
+reference_video_front_only/
