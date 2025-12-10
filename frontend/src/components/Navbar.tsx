@@ -33,8 +33,11 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, isAuthenticated, 
           <Link to="/music" className="text-sm font-medium hover:text-primary transition-colors">
             음악
           </Link>
-          <Link to="/profile" className="text-sm font-medium hover:text-primary transition-colors">
-            프로필
+          <Link to="/music" className="text-sm font-medium hover:text-primary transition-colors">
+            이미지
+          </Link>
+          <Link to="/video" className="text-sm font-medium hover:text-primary transition-colors">
+            비디오
           </Link>
         </nav>
       </div>
@@ -44,17 +47,17 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, isAuthenticated, 
           className="flex items-center justify-center h-10 w-10 rounded-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
           aria-label="Toggle theme"
         >
-          <span className="text-2xl">{theme === "dark" ? "🌙" : "☀️"}</span>
+          <span className="text-2xl">{theme === "dark" ? "🌙" : "🌞"}</span>
         </button>
         <div className="flex gap-2">
           {isAuthenticated && userNickname ? (
             <>
-              <span className="flex items-center text-sm font-medium px-4">어서오세요, {userNickname}</span>
+              <span className="flex items-center text-sm font-medium px-4">반가워요, {userNickname}</span>
               <button
                 onClick={onLogout}
                 className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-sm font-bold transition-colors"
               >
-                <span>로그아웃</span>
+                로그아웃
               </button>
             </>
           ) : (
@@ -63,13 +66,13 @@ const Navbar: React.FC<NavbarProps> = ({ theme, onToggleTheme, isAuthenticated, 
                 to="/register"
                 className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-primary text-background-dark text-sm font-bold hover:opacity-90 transition-opacity"
               >
-                <span>회원가입</span>
+                회원가입
               </Link>
               <Link
                 to="/login"
                 className="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-10 px-4 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-sm font-bold transition-colors"
               >
-                <span>로그인</span>
+                로그인
               </Link>
             </>
           )}

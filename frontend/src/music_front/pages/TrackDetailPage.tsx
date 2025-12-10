@@ -1,4 +1,5 @@
-﻿import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { AxiosResponse } from "axios";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import type { Track, Comment } from "../api/tracks";
 import {
@@ -48,13 +49,13 @@ const TrackDetailPage = () => {
 
   useEffect(() => {
     if (!id || Number.isNaN(trackId)) {
-      setError("잘못된 트랙 ID 입니다.");
+      setError("??? ?? ID ???.");
       setLoading(false);
       return;
     }
 
     getTrack(trackId)
-      .then((res) => {
+      .then((res: AxiosResponse<Track>) => {
         setTrack(res.data);
         setLikesCount(res.data.likes_count);
         setEditTitle(res.data.title);
@@ -62,23 +63,23 @@ const TrackDetailPage = () => {
         setEditTags(res.data.tags ?? "");
         setEditDesc(res.data.description ?? "");
       })
-      .catch(() => setError("트랙을 불러오지 못했습니다."))
+      .catch(() => setError("??? ???? ?????."))
       .finally(() => setLoading(false));
 
     listTracks()
-      .then((res) => {
-        const others = res.data.filter((item) => item.id !== trackId);
+      .then((res: AxiosResponse<Track[]>) => {
+        const others = res.data.filter((item: Track) => item.id !== trackId);
         setSimilar(others.slice(0, 5));
       })
       .catch(() => undefined);
 
     fetchComments(trackId)
-      .then((res) => setComments(res.data))
+      .then((res: AxiosResponse<Comment[]>) => setComments(res.data))
       .catch(() => undefined);
   }, [id]);
 
   useEffect(() => {
-    // 트랙이 바뀔 때마다 커버 로드 오류 상태를 초기화
+    // ??? ?? ??? ?? ?? ?? ??? ???
     setCoverError(false);
   }, [track?.id]);
 
@@ -88,7 +89,7 @@ const TrackDetailPage = () => {
   //   return null; // no cover info from API -> skip request
   // }, [track]);
 
-  // 코드썸네일 이미지 주소 수정 
+  // ????? ??? ?? ?? 
   const coverUrl = useMemo(() => {
     if (!track || !track.cover_url) return null;
     return buildCoverUrl(track.id);
@@ -96,7 +97,7 @@ const TrackDetailPage = () => {
 
   const audioUrl = useMemo(() => {
     if (!track) return "";
-    // 스트림 엔드포인트 사용
+    // ??? ????? ??
     return buildStreamUrl(track.id);
   }, [track]);
 
@@ -145,7 +146,7 @@ const TrackDetailPage = () => {
     }
     try {
       await navigator.clipboard.writeText(shareUrl);
-      alert("링크를 클립보드에 복사했어요.");
+      alert("??? ????? ?????.");
     } catch {
       alert(shareUrl);
     }
@@ -159,7 +160,7 @@ const TrackDetailPage = () => {
       setCommentBody("");
     } catch (err) {
       console.error("comment error", err);
-      alert("댓글 등록에 실패했습니다.");
+      alert("?? ??? ??????.");
     }
   };
 
@@ -177,7 +178,7 @@ const TrackDetailPage = () => {
       setEditing(false);
     } catch (err) {
       console.error("update error", err);
-      alert("수정에 실패했습니다.");
+      alert("??? ??????.");
     } finally {
       setSaving(false);
     }
@@ -185,13 +186,13 @@ const TrackDetailPage = () => {
 
   const handleDelete = async () => {
     if (!track) return;
-    if (!confirm("이 트랙을 삭제할까요?")) return;
+    if (!confirm("? ??? ??????")) return;
     try {
       await deleteTrack(track.id);
       navigate("/");
     } catch (err) {
       console.error("delete error", err);
-      alert("삭제에 실패했습니다.");
+      alert("??? ??????.");
     }
   };
 
@@ -205,7 +206,7 @@ const TrackDetailPage = () => {
   }
 
   if (error || !track) {
-    return <div className="px-2 text-red-600 bg-red-50 rounded-lg p-4 text-sm">{error ?? "트랙을 찾을 수 없습니다."}</div>;
+    return <div className="px-2 text-red-600 bg-red-50 rounded-lg p-4 text-sm">{error ?? "??? ?? ? ????."}</div>;
   }
 
   return (
@@ -229,7 +230,7 @@ const TrackDetailPage = () => {
               <div className="flex flex-col gap-1">
                 <h1 className="text-3xl font-bold leading-tight">{track.title}</h1>
                 <p className="text-muted-light text-sm mt-1">
-                  {track.ai_provider} · {track.ai_model}
+                  {track.ai_provider} � {track.ai_model}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 text-sm text-muted-light">
@@ -240,7 +241,7 @@ const TrackDetailPage = () => {
                 <button
                   className="w-14 h-14 flex items-center justify-center bg-primary rounded-full text-text-light hover:opacity-90 transition-opacity"
                   onClick={handlePlay}
-                  aria-label="재생"
+                  aria-label="??"
                   disabled={unavailable.has(track.id)}
                 >
                   <span className="material-symbols-outlined text-5xl -mr-1">play_arrow</span>
@@ -249,22 +250,22 @@ const TrackDetailPage = () => {
                   <button
                     onClick={prev}
                     className="w-11 h-11 rounded-full bg-surface-dark/10 flex items-center justify-center hover:bg-black/5"
-                    aria-label="이전"
+                    aria-label="??"
                   >
                     <span className="material-symbols-outlined">skip_previous</span>
                   </button>
                   <button
                     onClick={next}
                     className="w-11 h-11 rounded-full bg-surface-dark/10 flex items-center justify-center hover:bg-black/5"
-                    aria-label="다음"
+                    aria-label="??"
                   >
                     <span className="material-symbols-outlined">skip_next</span>
                   </button>
                 </div>
                 <div className="flex flex-col text-sm text-muted-light">
-                  <span>좋아요 {likesCount}</span>
-                  <span>재생 {track.plays_count}</span>
-                  <span>다운로드 {track.downloads_count ?? 0}</span>
+                  <span>??? {likesCount}</span>
+                  <span>?? {track.plays_count}</span>
+                  <span>???? {track.downloads_count ?? 0}</span>
                 </div>
               </div>
               <div className="flex gap-3 flex-wrap text-sm">
@@ -277,28 +278,28 @@ const TrackDetailPage = () => {
                   <span className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>
                     favorite
                   </span>
-                  <span>좋아요</span>
+                  <span>???</span>
                 </button>
                 <button
                   onClick={handleShare}
                   className="flex items-center gap-2 px-4 h-10 rounded-full bg-surface-dark/10 hover:bg-black/5 transition-colors"
                 >
                   <span className="material-symbols-outlined text-xl">share</span>
-                  <span>공유</span>
+                  <span>??</span>
                 </button>
                 <button
                   onClick={() => setEditing((v) => !v)}
                   className="flex items-center gap-2 px-4 h-10 rounded-full bg-surface-dark/10 hover:bg-black/5 transition-colors"
                 >
                   <span className="material-symbols-outlined text-xl">edit</span>
-                  <span>수정</span>
+                  <span>??</span>
                 </button>
                 <button
                   onClick={handleDelete}
                   className="flex items-center gap-2 px-4 h-10 rounded-full bg-red-50 text-red-600 hover:bg-red-100 transition-colors"
                 >
                   <span className="material-symbols-outlined text-xl">delete</span>
-                  <span>삭제</span>
+                  <span>??</span>
                 </button>
               </div>
               {editing && (
@@ -307,25 +308,25 @@ const TrackDetailPage = () => {
                     className="w-full rounded-lg bg-white border border-surface-dark/20 px-3 py-2 text-sm"
                     value={editTitle}
                     onChange={(e) => setEditTitle(e.target.value)}
-                    placeholder="제목"
+                    placeholder="??"
                   />
                   <input
                     className="w-full rounded-lg bg-white border border-surface-dark/20 px-3 py-2 text-sm"
                     value={editGenre}
                     onChange={(e) => setEditGenre(e.target.value)}
-                    placeholder="장르"
+                    placeholder="??"
                   />
                   <input
                     className="w-full rounded-lg bg-white border border-surface-dark/20 px-3 py-2 text-sm"
                     value={editTags}
                     onChange={(e) => setEditTags(e.target.value)}
-                    placeholder="태그"
+                    placeholder="??"
                   />
                   <textarea
                     className="w-full rounded-lg bg-white border border-surface-dark/20 px-3 py-2 text-sm sm:col-span-2"
                     value={editDesc}
                     onChange={(e) => setEditDesc(e.target.value)}
-                    placeholder="설명"
+                    placeholder="??"
                   />
                   <div className="flex gap-2 sm:col-span-2">
                     <button
@@ -333,13 +334,13 @@ const TrackDetailPage = () => {
                       disabled={saving}
                       className="px-4 h-10 rounded-full bg-primary text-white text-sm font-bold disabled:opacity-60"
                     >
-                      {saving ? '저장 중...' : '저장'}
+                      {saving ? '?? ?...' : '??'}
                     </button>
                     <button
                       onClick={() => setEditing(false)}
                       className="px-4 h-10 rounded-full bg-surface-dark/10 text-sm"
                     >
-                      취소
+                      ??
                     </button>
                   </div>
                 </div>
@@ -352,11 +353,11 @@ const TrackDetailPage = () => {
                 </div>
               </div>
               <p className="text-sm text-muted-light whitespace-pre-line">
-                {track.description ?? '설명 없음'}
+                {track.description ?? '?? ??'}
               </p>
               <div className="flex flex-wrap gap-4 text-sm text-muted-light">
-                <span>업로드: {uploadedAt}</span>
-                {track.owner_user_id && <span>작성자 ID: {track.owner_user_id}</span>}
+                <span>???: {uploadedAt}</span>
+                {track.owner_user_id && <span>??? ID: {track.owner_user_id}</span>}
               </div>
             </div>
           </div>
@@ -364,10 +365,10 @@ const TrackDetailPage = () => {
 
         <aside className="w-full lg:w-80 flex flex-col gap-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-xl font-bold">비슷한 트랙</h3>
+            <h3 className="text-xl font-bold">??? ??</h3>
           </div>
           <div className="flex flex-col gap-3">
-            {similar.length === 0 && <p className="text-sm text-muted-light">추천할 트랙이 없습니다.</p>}
+            {similar.length === 0 && <p className="text-sm text-muted-light">??? ??? ????.</p>}
             {similar.map((item) => (
               <Link
                 key={item.id}
@@ -390,7 +391,7 @@ const TrackDetailPage = () => {
                   <p className="font-bold text-sm truncate">{item.title}</p>
                   {(() => {
                     const duration = formatDuration(item.duration_seconds ?? (item as any).duration);
-                    const meta = item.genre ?? (duration ? `길이 ${duration}` : null);
+                    const meta = item.genre ?? (duration ? `?? ${duration}` : null);
                     return meta ? <p className="text-xs text-muted-light truncate">{meta}</p> : null;
                   })()}
                   <div className="text-[11px] text-muted-light flex items-center gap-3 mt-1">
@@ -406,7 +407,7 @@ const TrackDetailPage = () => {
                     </span>
                   </div>
                   <p className="text-[11px] text-muted-light truncate">
-                    {item.ai_provider} · {item.ai_model}
+                    {item.ai_provider} � {item.ai_model}
                   </p>
                 </div>
                 <button
@@ -415,7 +416,7 @@ const TrackDetailPage = () => {
                     play(item, [item, ...similar.filter((s) => s.id !== item.id)]);
                   }}
                   className="w-9 h-9 rounded-full bg-primary text-text-light flex items-center justify-center hover:opacity-90"
-                  aria-label="재생"
+                  aria-label="??"
                 >
                   <span className="material-symbols-outlined">play_arrow</span>
                 </button>
@@ -426,7 +427,7 @@ const TrackDetailPage = () => {
       </div>
 
       <section className="flex flex-col gap-4">
-        <h3 className="text-2xl font-bold">댓글</h3>
+        <h3 className="text-2xl font-bold">??</h3>
         <div className="flex items-start gap-4">
           <div className="w-10 h-10 rounded-full bg-surface-dark/10" />
           <div className="flex-1 space-y-2">
@@ -434,20 +435,20 @@ const TrackDetailPage = () => {
               value={commentBody}
               onChange={(e) => setCommentBody(e.target.value)}
               className="form-textarea w-full min-h-24 resize-none rounded-lg text-text-light focus:outline-0 focus:ring-2 focus:ring-primary border-none bg-surface-light placeholder:text-muted-light text-base font-normal px-4 py-3"
-              placeholder="댓글을 입력해 주세요"
+              placeholder="??? ??? ???"
             />
             <div className="flex justify-end">
               <button
                 onClick={handleComment}
                 className="px-4 h-10 rounded-full bg-primary text-white text-sm font-bold hover:opacity-90"
               >
-                등록
+                ??
               </button>
             </div>
           </div>
         </div>
         <div className="flex flex-col gap-4">
-          {comments.length === 0 && <p className="text-sm text-muted-light">아직 댓글이 없습니다.</p>}
+          {comments.length === 0 && <p className="text-sm text-muted-light">?? ??? ????.</p>}
           {comments.map((comment) => (
             <div key={comment.id} className="flex items-start gap-4">
               <div className="w-10 h-10 rounded-full bg-surface-dark/10" />
@@ -469,3 +470,5 @@ const TrackDetailPage = () => {
 };
 
 export default TrackDetailPage;
+
+

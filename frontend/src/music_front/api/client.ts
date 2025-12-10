@@ -1,15 +1,20 @@
-import axios from 'axios';
+import axios from "axios";
 
-// CRA 환경: REACT_APP_* 키 사용
+// CRA용 env 우선, 없으면 Vite env, 마지막으로 상대경로(/api)로 폴백
+const baseURL =
+  process.env.REACT_APP_API_BASE_URL ||
+  process.env.VITE_API_BASE_URL ||
+  "/api";
+
 const userId = process.env.REACT_APP_DEV_USER_ID;
 
 export const api = axios.create({
-  baseURL: process.env.REACT_APP_API_BASE_URL,
+  baseURL,
 });
 
 api.interceptors.request.use((config) => {
   if (userId) {
-    config.headers['X-User-Id'] = userId;
+    config.headers["X-User-Id"] = userId;
   }
   return config;
 });
@@ -17,7 +22,7 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (res) => res,
   (error) => {
-    console.error('API Error:', error?.response ?? error);
+    console.error("API Error:", error?.response ?? error);
     return Promise.reject(error);
   },
 );
