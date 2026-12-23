@@ -1,29 +1,24 @@
 # ArtLion — team frontend project
 
-AI 창작 콘텐츠(이미지·음악·영상)를 공유하는 팀 프로젝트의 프론트엔드 저장소입니다.
+[이기진 · Kijin Lee](https://github.com/ken-do-it) · [한국어 포트폴리오](https://kenjustdoit.com/#/project/artlion) · [English portfolio](https://kenjustdoit.com/en/#/project/artlion)
 
-## My contribution · 이기진
+## 음악이 끊기지 않는 페이지 이동 · Keeping playback across routes
 
-음악 감상 경험을 중심으로 프론트엔드 작업에 참여했습니다.
+AI 창작물 공유 플랫폼의 팀 프론트엔드입니다. 이기진은 AI 도구의 도움을 받아 음악 재생과 업로드 화면을 작업했습니다. 이 포크에는 다른 팀원의 구현도 포함됩니다.
 
-- 페이지를 이동하면서 사용할 수 있는 전역 오디오 플레이어
-- MP3 파일의 커버 이미지 추출
+This fork contains the team’s frontend for sharing AI-generated media. My AI-assisted work focused on the music player and upload flow.
 
-This is a fork of a collaborative project, not a claim of sole authorship. My contribution focused on the music frontend, including a shared audio player and MP3 cover extraction. Development was AI-assisted.
+- [App.tsx](artlion/src/App.tsx#L48) → [PlayerContext](artlion/music_front_v3/src/context/PlayerContext.tsx#L24) · 라우트 바깥에 플레이어 상태를 둡니다. The provider wraps the routes so navigating between pages doesn’t recreate the player.
+- [UploadPage](artlion/music_front_v3/src/pages/UploadPage.tsx#L88-L104) · MP3에 포함된 첫 커버 이미지를 추출하고 검증해 미리보기에 표시합니다. The upload form reads the first embedded picture, validates it and replaces the previous preview URL.
 
-## Review focus
+## 로컬 실행 · Local development
 
-음악 재생 상태가 화면 이동과 어떻게 연결되는지, 파일 메타데이터를 화면에 어떻게 전달하는지를 중심으로 검토할 수 있습니다. 저장소의 전체 기능에는 팀원들의 작업이 포함됩니다.
-
-## Development
-
-The original project instructions use the `develop` branch:
+기존 팀 안내는 `develop` 브랜치 기준이었습니다. 여기서는 현재 `main`의 [package.json](artlion/package.json)을 기준으로 실행합니다. From the root of this checkout, start the Vite frontend with the following commands.
 
 ```bash
-git pull origin develop
 cd artlion
 npm install
 npm run dev
 ```
 
-Check your checked-out branch and project configuration before running. A currently available hosted demo is not documented here.
+음악 목록과 재생에는 백엔드가 필요합니다. The frontend alone does not provide the track API or audio files.
