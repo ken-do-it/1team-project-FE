@@ -1,6 +1,21 @@
 # ArtLion — team frontend project
 
-[이기진 · Kijin Lee](https://github.com/ken-do-it) · [한국어 포트폴리오](https://kenjustdoit.com/#/project/artlion) · [English portfolio](https://kenjustdoit.com/en/#/project/artlion)
+[이기진 · Kijin Lee](https://github.com/ken-do-it) · [이력서](https://kenjustdoit.com/#/resume) · [Resume](https://kenjustdoit.com/en/#/resume) · [한국어 사례](https://kenjustdoit.com/#/project/artlion) · [Case study](https://kenjustdoit.com/en/#/project/artlion) · [코드 · Code](https://github.com/ken-do-it/1team-project-FE/blob/main/artlion/music_front_v3/src/pages/UploadPage.tsx#L88-L104) · [kenjustdoitkr@gmail.com](mailto:kenjustdoitkr@gmail.com)
+
+**팀 프로젝트 · GitHub 소스 공개** · 2025년 팀 프로젝트 · 음악 플레이어와 업로드 화면 개발
+
+**Team project · Source on GitHub** · Team project, 2025 · Worked on the music player and upload interface
+
+<!-- career-links -->
+## 내 커밋과 설계 이유 · My commits and rationale
+
+### [공통 플레이어와 MP3 커버 / Shared player and MP3 artwork · a7a09fd](https://github.com/ken-do-it/1team-project-FE/commit/a7a09fd256f53b345698c8d1967eacafad96d8cb)
+
+음악 화면을 통합할 때 페이지를 옮겨도 재생 상태를 유지하도록 PlayerProvider가 라우트를 감싸게 했습니다. 업로드 화면에는 MP3에 포함된 첫 커버 이미지로 미리보기를 표시하는 코드가 포함됩니다.
+
+I integrated the music interface with PlayerProvider above the routes to preserve playback across pages. The upload form previews the first image embedded in an MP3.
+
+<!-- career-links -->
 
 ## 음악이 끊기지 않는 페이지 이동 · Keeping playback across routes
 
